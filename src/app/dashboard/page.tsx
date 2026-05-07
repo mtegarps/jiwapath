@@ -27,7 +27,7 @@ export default function DashboardPage() {
   if (!isLoggedIn || !user) return null
 
   const inProgressContent = user.inProgress
-    .map(p => ({ content: allContent.find(c => c.contentId === p.contentId || c.id === p.contentId), progress: p.progress }))
+    .map(p => ({ content: allContent.find(c => c.id === p.contentId), progress: p.progress }))
     .filter(p => p.content) as { content: typeof allContent[0]; progress: number }[]
 
   const savedContent = allContent.filter(c => user.savedContent.includes(c.id))
